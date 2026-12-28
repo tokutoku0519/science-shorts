@@ -1,0 +1,18 @@
+地球と月は実はこんなに離れている #shorts
+
+地球の直径は約1万2742km、月の直径は約3480km。では、地球と月の中心どうしの平均距離は地球の直径いくつ分？大きさと距離を同じ縮尺にしたCGで見てみます。中心間の平均距離は約38万4400kmで、地球の直径の約30倍（30.17倍）です。距離は平均値で、実際には月の位置によって変わります。
+
+【映像について】
+地球と月はCG・模式表現です（正投影・共通縮尺。表面の模様は架空で、実際の地図ではありません）。観測映像ではありません。
+
+【出典】
+・NASA Science, Moon Facts（月の半径 約1740km、平均距離 384400km） https://science.nasa.gov/moon/facts/
+・NASA Science, Solar System Sizes（地球の平均半径 6371km） https://science.nasa.gov/resource/solar-system-sizes/
+
+【使用素材】
+・地球・月のCG：GPT作成の手続き的CG（C01_render.py）をもとにClaudeが再描画。既存の画像・映像・音楽は不使用。
+
+音声：VOICEVOX:青山龍星
+BGM：オリジナル（自作）
+
+#科学 #天文 #月 #地球 #1分間でわかる科学 #shorts

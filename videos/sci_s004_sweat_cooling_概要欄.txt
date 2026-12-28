@@ -1,0 +1,19 @@
+汗をかくと涼しくなるのはなぜ？ 気化熱の正体 #shorts
+
+水の分子はみんな同じ速さではなく、速いものも遅いものも混ざっています。その動きの激しさの平均が温度です。水面から外へ飛び出せる（蒸発できる）のは、引き合う力をふり切れる特に速い分子だけ。速い分子が抜けると、残った分子の平均が下がり、温度が下がります。ふたをして飛び出せなくすると温度はほとんど下がりません。汗も同じで、蒸発するときに肌から熱を持ち去るので体が冷えます（気化熱）。
+
+【映像について】
+分子の動きは2次元の分子動力学シミュレーションで計算したものです。分子の大きさ・数・速さ・向き、温度との対応はイメージで、実際の水分子とは違います。温度の値は計算の中の値を、はじめを100として表したもので、実際の℃ではありません。腕と汗は模式図です。
+
+【出典】
+・OpenStax, Chemistry 2e, 10.3 Phase Transitions（十分なエネルギーを持つ分子だけが引き合う力をふり切って蒸発する・汗の蒸発で体が冷える） https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions
+・OpenStax, College Physics 2e, 13.4 Kinetic Theory（温度＝分子の運動エネルギーの平均） https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature
+・環境省 熱中症環境保健マニュアル（汗が蒸発する際の気化熱によって皮膚から冷やされる） https://www.env.go.jp/chemi/heat_stroke/manual/003-2.pdf
+
+【使用素材】
+・分子の動き：Claude作成の2次元分子動力学シミュレーション（md2e.c）。既存の画像・映像は不使用。
+
+音声：VOICEVOX:青山龍星
+BGM：オリジナル（自作）
+
+#科学 #理科 #気化熱 #蒸発 #汗 #1分間でわかる科学 #shorts

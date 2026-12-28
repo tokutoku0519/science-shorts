@@ -1,0 +1,12 @@
+"""md2e.c の出力を読む。各フレーム: (pos[n,2], ids[n], speed[n], hit_ids[nh], impulse)"""
+import numpy as np
+def load2(p):
+    b = open(p, 'rb').read(); o = 0; fr = []
+    while o < len(b):
+        n = int(np.frombuffer(b, np.int32, 1, o)[0]); o += 4
+        a = np.frombuffer(b, np.float32, n * 4, o).reshape(n, 4); o += n * 16
+        nh = int(np.frombuffer(b, np.int32, 1, o)[0]); o += 4
+        h = np.frombuffer(b, np.int32, nh, o).copy(); o += nh * 4
+        imp = float(np.frombuffer(b, np.float32, 1, o)[0]); o += 4
+        fr.append((a[:, :2].copy(), a[:, 2].view(np.int32).copy(), a[:, 3].copy(), h, imp))
+    return fr

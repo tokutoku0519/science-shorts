@@ -1,0 +1,8 @@
+動画ID,素材,種別,権利者・作者,取得元,利用条件,加工内容,状態,要承認事項
+SCI-A001,回路図・I-Vグラフ・数式,図解（自作）,Claude,—,自作,—,使用中,なし
+SCI-A001,出典：OpenStax College Physics 20.2 / University Physics Vol.2 9.4,文献,OpenStax (Rice University),https://openstax.org/books/college-physics/pages/20-2-ohms-law-resistance-and-simple-circuits,本文は事実確認のみ。図・文章は転載していない,—,確認済,なし
+SCI-B001,Apollo 15 Hammer-Feather Drop,実写映像,NASA,https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/,NASA Images and Media Usage Guidelines（NASA独自メディアは米国で一般に著作権対象外。標章・肖像・推奨の誤認に制約）,音声ミュート・縦横比保持・切り抜きなし・出典ラベル付与,未取得（素材待ち）,公開・収益化の可否を本人・GPTが判断
+SCI-B001,地球と月の落下比較・加速度の図,模式図（自作）,Claude,—,自作,—,使用中,なし
+SCI-C001,地球・月の球体CG,CG（手続き的・自作）,GPT作成のC01_render.pyをClaudeが移植・再描画,同梱パッケージ assets/C01_render.py,自作（既存画像・映像なし）,1080×1920・30fpsで再描画、カメラの引き・寸法線を追加,使用中,なし
+共通,ナレーション,合成音声,VOICEVOX:青山龍星,数学チャンネルと同じ設定,クレジット表記が必要（概要欄・動画末尾に記載済み）,—,使用中,なし
+共通,BGM,自作BGM,数学チャンネルの bgm.py で生成,math-shorts-tools/bgm,自作,ラウドネス正規化・サイドチェイン,使用中,なし
