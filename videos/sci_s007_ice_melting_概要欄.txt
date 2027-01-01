@@ -1,0 +1,19 @@
+氷はなぜ0℃でとけ続けても温度が上がらない？ 分子で見る融解熱 #shorts
+
+氷を温め続けても、とけている間は0℃のまま温度が上がりません。固体の分子は引き合って、きちんと並んでいます。熱を加えると分子はその場で激しくふるえ、温度が上がります。ところが、とける温度になると、加えた熱は引き合う分子どうしを引きはがして並びをくずすのに使われ、動きの激しさ（＝温度）はほとんど上がりません。並びがすべてくずれて液体になると、また温度が上がり始めます。実際の氷では、1gをとかすのに約334J（融解熱）が必要で、これは同じ量の水を約80℃温められる熱にあたります（水の比熱 約4.19J/(g·℃)）。
+
+【映像について】
+分子の動きは3次元の分子動力学シミュレーション（レナード＝ジョーンズ分子）で計算し、手前の層だけを表示しています。分子の大きさ・数・並び方・温度の値はイメージで、実際の水分子や氷の並び（すき間の多い六角形の並び）とは違います。温度の値は計算の中の値で、実際の℃ではありません。計算では熱を全体に均等に加えています（実際の氷は外側から温まります）。ビーカー・温度のグラフ（冒頭）・棒の図は模式図です。
+
+【出典】
+・OpenStax, College Physics 2e, 14.3 Phase Change and Latent Heat（固体をとかすには分子どうしの結びつきを切るエネルギーが要る・状態が変わる間は温度が変わらない・水の融解熱 334 kJ/kg） https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat
+・OpenStax, University Physics Volume 2, 1.4 Heat Transfer, Specific Heat, and Calorimetry（水の比熱 4186 J/(kg·℃)） https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry
+・OpenStax, College Physics 2e, 13.4 Kinetic Theory（温度と分子の運動エネルギーの平均） https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature
+
+【使用素材】
+・分子の動き：Claude作成の3次元分子動力学シミュレーション（melt3.c）。既存の画像・映像は不使用。
+
+音声：VOICEVOX:青山龍星
+BGM：オリジナル（自作）
+
+#科学 #理科 #状態変化 #融解熱 #氷 #1分間でわかる科学 #shorts

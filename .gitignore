@@ -8,3 +8,4 @@ episodes/*/sim/*.bin
 contact*.png
 _*.mp4
 sim/piston
+sim/melt3
