@@ -10,3 +10,16 @@ def load2(p):
         imp = float(np.frombuffer(b, np.float32, 1, o)[0]); o += 4
         fr.append((a[:, :2].copy(), a[:, 2].view(np.int32).copy(), a[:, 3].copy(), h, imp))
     return fr
+
+
+def load_piston(p):
+    """piston.c の出力を読む。各フレーム: (pos[n,2], ids[n], speed[n], 仕切りの位置, 左からの数, 右からの数, 左の力積, 右の力積)"""
+    b = open(p, 'rb').read(); o = 0; fr = []
+    while o < len(b):
+        n = int(np.frombuffer(b, np.int32, 1, o)[0]); o += 4
+        a = np.frombuffer(b, np.float32, n * 4, o).reshape(n, 4); o += n * 16
+        xw = float(np.frombuffer(b, np.float32, 1, o)[0]); o += 4
+        hl, hr = np.frombuffer(b, np.int32, 2, o).tolist(); o += 8
+        il, ir = np.frombuffer(b, np.float32, 2, o).tolist(); o += 8
+        fr.append((a[:, :2].copy(), a[:, 2].view(np.int32).copy(), a[:, 3].copy(), xw, hl, hr, il, ir))
+    return fr

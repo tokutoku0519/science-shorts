@@ -7,3 +7,4 @@ episodes/*/sim/*.bin
 !episodes/sci_s001_water_heat/sim/*.bin
 contact*.png
 _*.mp4
+sim/piston

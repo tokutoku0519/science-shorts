@@ -5,19 +5,29 @@
              （画面では粒を実際の2倍の大きさで描いている）
   cold.bin / half.bin : 同じ90個を、同じ温度で、幅60と幅30の箱に入れたもの（ボイルの法則）
   cold2.bin / hot.bin : 温度 1 と 2。押す力（右の壁が受けた力積）は約2倍、ぶつかる回数は約1.4倍になる
+  piston.bin : piston.c。動く仕切り（質量20）の左に60個（風船の中）、右に60個（外の空気）。
+             左右とも温度1で落ち着かせ、フレーム510から左だけ温度2にする（右は温度1のまま）。再生はフレーム300から、温めた後は1.5倍の早送り。
+             押す力の棒：温める前は、はじめからの平均（ばらつきをならすため）、温めた後は直近3秒の平均（どちらも計算値）。
+             仕切りは内と外の押す力（力積）の差で動き、広がって内側がまばらになると、また力がつり合う。
+             ゴムの縮もうとする力は入れていない（仕切りの揺れを止める弱い摩擦だけ）。
   ※回数はばらつくので、画面に出る区間で平均に近い値になる乱数の種を選んだ
     （多数回の平均：半分の広さで約2.2倍、温度2倍で押す力 約2倍）
 画面の「ぶつかった回数」「押す力」は、この計算の値をそのまま数えている。
 実際の数値：常温の空気の分子の速さ 約500 m/s（二乗平均速さ。OpenStax Chemistry 2e 9.5）。
           1気圧 ≒ 1cm四方に約1kgのおもり（JAXA）。
 """
-import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sim'))
+import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib'); sys.path.insert(0, '/home/claude/sci-shorts-tools/sim')
 from simdraw import *
 from lines import LINES
-from peek2 import load2
+from peek2 import load2, load_piston
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = {k: load2(os.path.join(HERE, 'sim', k + '.bin')) for k in ('main', 'cold', 'half', 'cold2', 'hot')}
+PIS = load_piston(os.path.join(HERE, 'sim', 'piston.bin'))
+PNL = 60                         # id < 60 が中（左）の分子
+HEAT = 510                       # この番のフレームから中だけ温度2倍（sims.sh と同じ値）
+P0 = 300                         # 区切り9の少し前に、このフレームから再生する
+_il = np.array([f[6] for f in PIS]); _ir = np.array([f[7] for f in PIS])
 
 META = dict(
     id='SCI-S002', format='C', title='空気が押す力の正体 圧力＝分子のぶつかり #shorts',
@@ -37,7 +47,7 @@ META = dict(
 
 tl = TL(LINES); L = tl.L
 A = mkA(L); win = winf(L)
-REC = 9
+REC = 12
 
 
 def kf(key, t, t0, start=0):
@@ -126,7 +136,7 @@ def frame(t):
     cv = Cv(); c = cv.c
     rec = A(t, REC)
     s1 = 1 - ease(prog(t, L[1][0] - 0.84, L[1][0] - 0.4))
-    s2 = win(t, 1, 4); s3 = win(t, 4, 5); s4 = win(t, 5, 7); s5 = win(t, 7, 8); s6 = win(t, 8, REC)
+    s2 = win(t, 1, 4); s3 = win(t, 4, 5); s4 = win(t, 5, 7); s5 = win(t, 7, 8); s6 = win(t, 8, 9); s7 = win(t, 9, REC)
     labels = []
     # 1) 冒頭：ペットボトルの中の空気を拡大
     if s1 > 0.01:
@@ -197,17 +207,46 @@ def frame(t):
         labels += [('ふつう', 38, BLUE, (bc[0] + bc[2]) / 2, 600, s5), ('温めた（温度2倍）', 38, ORANGE, (bw[0] + bw[2]) / 2, 600, s5),
                    (f'ぶつかった回数 {n1}', 32, YELLOW, (bc[0] + bc[2]) / 2, 1280, ca), (f'ぶつかった回数 {n2}', 32, YELLOW, (bw[0] + bw[2]) / 2, 1280, ca),
                    ('オレンジの棒：壁を押した力の合計（計算値）', 28, ORANGE, 540, 1372, ca)]
-    # 6) 温めた風船（模式）
+    # 6) 風船は外からも押されている（模式）
     if s6 > 0.01:
-        g = ease(prog(t, L[8][0] + 0.4, L[8][0] + 2.0))
-        balloon(c, 300, 930, 150, s6, (0.36, 0.72, 1.0))
-        balloon(c, 760, 900, 150 + 45 * g, s6, (0.95, 0.45, 0.35))
-        for kk in range(10):
-            ang = kk / 10 * 2 * math.pi + 0.3
-            r0 = 150 + 45 * g
-            arrow(c, 760 + (r0 - 60) * math.cos(ang), 900 + (r0 - 60) * math.sin(ang), 760 + (r0 - 10) * math.cos(ang), 900 + (r0 - 10) * math.sin(ang), s6 * g, (1, 0.8, 0.3), 4, 14)
-        labels += [('ふつう', 38, BLUE, 300, 700, s6), ('温めた', 38, ORANGE, 760, 680, s6),
-                   ('中の分子が速くなり、内側から強く押す', 34, YELLOW, 540, 1300, s6 * A(t, 8, 0.4, 1.2))]
+        cx, cy, r0 = 540, 890, 190
+        balloon(c, cx, cy, r0, s6, (0.95, 0.45, 0.35))
+        rng = np.random.default_rng(8)
+        for kk in range(12):
+            ang = kk / 12 * 2 * math.pi + 0.2
+            ca_, sa_ = math.cos(ang), math.sin(ang)
+            arrow(c, cx + (r0 - 90) * ca_, cy + (r0 - 90) * sa_, cx + (r0 - 18) * ca_, cy + (r0 - 18) * sa_, s6 * A(t, 8, 0.4, 0.2), (1.0, 0.62, 0.3), 5, 16)
+            arrow(c, cx + (r0 + 95) * ca_, cy + (r0 + 95) * sa_, cx + (r0 + 20) * ca_, cy + (r0 + 20) * sa_, s6 * A(t, 8, 0.4, 1.4), (0.45, 0.75, 1.0), 5, 16)
+        labels += [('中の空気が押す', 36, ORANGE, cx, cy - 10, s6 * A(t, 8, 0.4, 0.2)),
+                   ('外の空気も押している', 40, BLUE, cx, 600, s6 * A(t, 8, 0.4, 1.4)),
+                   ('風船の大きさは、内と外の押し合いで決まる', 34, YELLOW, cx, 1345, s6 * A(t, 8, 0.4, 3.0))]
+    # 7) 動く仕切りで、内と外の押し合いを計算する
+    if s7 > 0.01:
+        sc = 11.0; box = (100, 620, 100 + 80 * sc, 620 + 60 * sc)
+        tp = max(0.0, t - (L[9][0] - 0.4)); th = (HEAT - P0) / FPS       # 温めるまでは等速、温めた後は1.5倍の早送り
+        k = min(len(PIS) - 1, P0 + int(tp * FPS if tp < th else (HEAT - P0) + (tp - th) * FPS * 1.5))
+        pos, ids, v, xw, *_ = PIS[k]
+        panel(c, box, s7)
+        hx = box[0] + xw * sc
+        warm = clamp((k - HEAT) / 30, 0, 1)
+        c.set_source_rgba(0.95, 0.45, 0.30, s7 * 0.16 * warm); c.rectangle(box[0], box[1], hx - box[0], box[3] - box[1]); c.fill()
+        inside = ids < PNL
+        cols = [((1.0, 0.62, 0.30) if q else (0.55, 0.80, 1.0)) for q in inside]
+        balls(c, pos, box, 0, 0, sc, s7, r=0.9, cols=cols)
+        c.restore()
+        c.set_source_rgba(0.93, 0.93, 0.96, s7); c.rectangle(hx - 6, box[1] + 4, 12, box[3] - box[1] - 8); c.fill()
+        frame_line(c, box, s7 * 0.6, w=2)
+        j0 = 0 if k < HEAT else max(HEAT, k - 90)      # 温める前：はじめからの平均　温めた後：直近3秒
+        fl = _il[j0:k + 1].sum() / max(1, (k + 1 - j0)) * 30; fr_ = _ir[j0:k + 1].sum() / max(1, (k + 1 - j0)) * 30
+        top = 75.0
+        for yy, val, col in ((1312, fl, (1.0, 0.62, 0.30)), (1352, fr_, (0.45, 0.75, 1.0))):
+            c.set_source_rgba(1, 1, 1, s7 * 0.25); c.rectangle(330, yy, 650, 24); c.fill()
+            c.set_source_rgba(*col, s7); c.rectangle(330, yy, 650 * clamp(val / top, 0, 1), 24); c.fill()
+        labels += [('中（風船の中）', 34, ORANGE, 100 + (xw / 2) * sc, 590, s7), ('外の空気', 34, BLUE, 100 + (xw + (80 - xw) / 2) * sc, 590, s7),
+                   ('内から押す力', 28, ORANGE, 215, 1324, s7), ('外から押す力', 28, BLUE, 215, 1364, s7),
+                   ('白い板：動く仕切り（ゴムのかわり）', 28, WHITE, 540, 1290, s7 * (1 - A(t, 10, 0.4))),
+                   ('中だけ温度2倍（外はそのまま）・1.5倍の早送り', 30, ORANGE, 540, 1290, s7 * A(t, 10, 0.4) * (1 - A(t, 11, 0.4))),
+                   ('同じ数の分子が広い場所に → まばら（1.5倍の早送り）', 30, YELLOW, 540, 1290, s7 * A(t, 11, 0.4))]
     if rec > 0.01:
         c.set_source_rgba(0.07, 0.08, 0.11, rec * 0.85); c.paint()
     img.alpha_composite(cv.to_pil())
@@ -220,19 +259,23 @@ def frame(t):
         (5, 0, jp_img('半分の広さに閉じこめると？', 62, WHITE), None),
         (6, 0, JT([('jp', '回数 約2倍 → 圧力 約2倍', YELLOW)], 62), None),
         (7, 0, jp_img('温めると？', 70, ORANGE), None),
-        (8, 0, jp_img('中から押す力が強くなる', 64, ORANGE), None),
+        (8, 0, jp_img('外からも押されているのに？', 62, BLUE), None),
+        (9, 0, JT([('jp', '内', ORANGE), ('jp', '＝', WHITE), ('jp', '外', BLUE), ('jp', ' → 止まる', WHITE)], 66), None),
+        (10, 0, JT([('jp', '内', ORANGE), ('jp', '＞', WHITE), ('jp', '外', BLUE), ('jp', ' → 広がる', WHITE)], 66), None),
+        (11, 0, JT([('jp', 'まばらになり', WHITE), ('jp', '内＝外', YELLOW)], 66), None),
     ], y=TITLE_Y, end=L[REC][0])
     for s, size, col, x, y, a in labels:
         txt(img, s, size, col, x, y, a)
     kind_badge(img, 'schematic', max(s1 * 0, s3, s6) * (1 - rec))
-    kind_badge(img, 'sim', max(s1, s2, s4, s5) * (1 - rec))
-    simnote = max(s2, s4, s5) * (1 - rec)
+    kind_badge(img, 'sim', max(s1, s2, s4, s5, s7) * (1 - rec))
+    simnote = max(s2, s4, s5, s7) * (1 - rec)
     txt(img, '分子の大きさ・数・間隔は模式（実際の空気では分子どうしはもっと離れています）', 23, GRAY, 540, 1400, simnote, JPR)
     txt(img, '秒速 約500m（常温の空気）', 34, WHITE, 540, 1365, s2 * A(t, 1, 0.4, 1.2) * (1 - A(t, 2, 0.3)))
     if rec > 0.01:
         recap(img, t, L, REC, [(0.3, jp_img('圧力＝分子が壁にぶつかって押す力', 46, WHITE)),
                                (1.4, jp_img('せまい（数が多い）→ 回数が増える', 46, YELLOW)),
-                               (2.6, jp_img('温める（速い）→ 回数も強さも増える', 46, ORANGE))], y0=720, dy=170)
+                               (2.6, jp_img('温める（速い）→ 回数も強さも増える', 46, ORANGE)),
+                               (3.8, jp_img('内と外の押す力の差で、ものは動く', 46, BLUE))], y0=680, dy=160)
     tl.credit(img, t); tl.caption(img, t, y=CAPTION_Y); return img
 
 
