@@ -6,7 +6,7 @@
 「インク」は、最初に真ん中の円（半径5）の中にいた分子に色をつけただけで、力のかかり方は水の分子と同じ。
 画面の「出た・入った」の数、広がりの円は、この計算から数えたもの。
 """
-import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib'); sys.path.insert(0, '/home/claude/sci-shorts-tools/sim')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sim'))
 from simdraw import *
 from lines import LINES
 from peek2 import load2

@@ -1,5 +1,5 @@
 """SCI-A001 オームの法則（A：図解アニメーション型）。理想回路・温度一定の計算例。"""
-import sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib'))
 from scilib import *
 from lines import LINES
 

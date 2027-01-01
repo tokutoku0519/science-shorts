@@ -8,7 +8,7 @@
 実際の数値：水の密度 20℃ 998.2 / 80℃ 971.8 / 100℃ 958.4 kg/m³（→20→80℃で約2.7％増）。
           水→水蒸気で体積約1700倍（1気圧、常温の水と比べた目安）。
 """
-import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib'); sys.path.insert(0, '/home/claude/sci-shorts-tools/sim')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sim'))
 from scilib import *
 from lines import LINES
 from peek import load

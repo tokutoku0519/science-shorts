@@ -6,7 +6,7 @@
 温度は「液体の中の分子（近くに3個以上の分子がいるもの）の、運動エネルギーの平均」を2秒分ならした値を、はじめを100として表示。
 open では約900フレームで約80まで下がり、closed では100前後のまま（計算値）。
 """
-import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib'); sys.path.insert(0, '/home/claude/sci-shorts-tools/sim')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sim'))
 from simdraw import *
 from lines import LINES
 from peek2 import load2

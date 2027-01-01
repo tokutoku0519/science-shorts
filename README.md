@@ -53,4 +53,4 @@ python3 -c "import sys; sys.path.insert(0,'/home/claude/mlib'); import lib; from
 python3 render.py ../../videos/sci_s002_gas_pressure.mp4
 ```
 
-（render.py は制作環境のパス `/home/claude/sci-shorts-tools` を前提にしています。s001 はシミュレーション結果 `sim/*.bin` をそのまま入れてあります）
+（s001 はシミュレーション結果 `sim/*.bin` をそのまま入れてあります）

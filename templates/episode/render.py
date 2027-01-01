@@ -6,7 +6,7 @@
   3. draw_media()：中央の映像レイヤー（A=図解 / B=実写 / C=CG・シミュレーション）
 字幕帯・クレジット・まとめ画面・BGM・SRT・概要欄は共通で、触らない。
 """
-import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib'))
 from scilib import *
 from lines import LINES
 

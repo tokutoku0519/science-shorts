@@ -11,7 +11,7 @@
 実際の数値：常温の空気の分子の速さ 約500 m/s（二乗平均速さ。OpenStax Chemistry 2e 9.5）。
           1気圧 ≒ 1cm四方に約1kgのおもり（JAXA）。
 """
-import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib'); sys.path.insert(0, '/home/claude/sci-shorts-tools/sim')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sim'))
 from simdraw import *
 from lines import LINES
 from peek2 import load2

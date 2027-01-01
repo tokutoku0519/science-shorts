@@ -5,7 +5,7 @@
 数値：地球の平均半径 6371 km（直径 12742 km）、月の半径 約1740 km（直径 約3480 km）、
      中心間の平均距離 384400 km（NASA Science）。384400 / 12742 = 30.17。
 """
-import sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib'))
 from scilib import *
 from lines import LINES
 

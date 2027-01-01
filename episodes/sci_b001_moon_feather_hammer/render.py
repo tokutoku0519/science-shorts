@@ -5,7 +5,7 @@
   置かれていなければ「実写素材待ち」の枠になる（本人確認用。公開不可）。
   DROP_AT：素材の中で手を離す瞬間の秒数（取得後にフレームを見て設定する）。
 """
-import os, sys; sys.path.insert(0, '/home/claude/sci-shorts-tools/slib')
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'slib'))
 from scilib import *
 from lines import LINES
 
