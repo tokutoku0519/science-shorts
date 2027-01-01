@@ -34,9 +34,10 @@ META = dict(
     summary='空気は目に見えない分子が飛び回り、壁にぶつかっては押している。それが圧力（気圧）の正体です。'
             '同じ数の分子を半分の広さに入れると、ぶつかる回数が約2倍になり圧力も約2倍（ボイルの法則）。'
             '温めると分子が速くなり、ぶつかる回数も1回の強さも増えて、押す力が強くなります。'
+            '風船は外の空気にも押されていて、ふだんは内と外の押す力がつり合っています。中だけ温めると内側が押し勝って広がり、中の分子がまばらになると、またつり合って止まります。'
             '常温の空気の分子の速さは秒速約500m、地上の気圧は1cm四方に約1kgのおもりをのせたほどの大きさです。',
     visual_note='分子の動きは2次元の分子動力学シミュレーションで計算したものです。分子の大きさ・数・速さ・間隔はイメージで、'
-                '実際の空気では分子どうしはもっと離れています。画面の回数・押す力は計算した値です。ペットボトル・おもり・風船は模式図です。',
+                '実際の空気では分子どうしはもっと離れています。画面の回数・押す力は計算した値です。ペットボトル・おもり・風船は模式図です。動く仕切りの計算では、ゴムの縮もうとする力を入れていません。',
     sources=['OpenStax, Chemistry 2e, 9.5 The Kinetic-Molecular Theory（気体の分子の速さ・圧力の分子論） https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory',
              'OpenStax, College Physics 2e, 13.4 Kinetic Theory（分子の衝突が圧力を生む） https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature',
              'JAXA 宇宙教育センター（大気圧は1cm四方に約1kgのおもり） https://edu.jaxa.jp/contents/soratobi/assets/ST062%20hosoku.pdf',
