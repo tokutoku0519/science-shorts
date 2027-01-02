@@ -1,0 +1,20 @@
+結晶はなぜ表面からとける？ 融点と過熱を分子の計算で見る #shorts
+
+結晶をとかすと、ふつうは表面からとけ始めます。中の分子はまわりを12個の分子に囲まれ、四方から引かれてその場にとどまりますが、表面の分子は引き合う相手が少なく（この計算の並びでは8個）、外へふらつきやすい（ふれ幅は中の約1.5倍）。温めると表面から並びがくずれ、とけた層が内側へ広がります。一方、上下も左右もつながった箱で計算した「表面のない結晶」は、融点を越えても並んだまま温度が上がり続けます。これを過熱といいます。やがてあちこちで一気にくずれ、とけるのに熱を使うので温度が下がります。表面は、とけ始めのきっかけ（種）になっているのです。実際の鉛の(110)面でも、融点（約327℃）より約40℃低い温度から表面がとけ始めることが測定されています。
+
+【映像について】
+分子の動きは3次元の分子動力学シミュレーション（レナード＝ジョーンズ分子、864個）で計算し、手前の層だけを表示しています。分子の大きさ・数・温度の値はイメージで、実際の鉛などの原子とは違います。温度の値は計算の中の値です（実際の℃ではありません）。計算では熱を全体に均等に加えています。表面のない結晶は、上下左右前後がつながった箱（周期境界）で表しています（大きな結晶の内部の模式）。過熱の大きさは温める速さや大きさで変わります。最後の鉛の図は模式図です。面の向きによっては、融点の近くまで表面がとけない面もあります。
+
+【出典】
+・J. W. M. Frenken, J. F. van der Veen, "Observation of Surface Melting", Physical Review Letters 54, 134 (1985)（鉛の(110)面は融点より約40 K低い温度から表面がとけ始める） https://doi.org/10.1103/PhysRevLett.54.134
+・B. Pluis, A. W. Denier van der Gon, J. W. M. Frenken, J. F. van der Veen, "Crystal-Face Dependence of Surface Melting", Physical Review Letters 59, 2678 (1987)（表面の乱れた層の厚さは融点に近づくと増える・鉛の融点600.7 K） https://core.ac.uk/download/388705904.pdf
+・D. Alfè, C. Cazorla, M. J. Gillan, "The kinetics of homogeneous melting beyond the limit of superheating", arXiv:1104.2147 (2011)（とけるのはふつう表面から始まる・過熱は表面のない固体でしか起こりにくい） https://arxiv.org/abs/1104.2147
+・F. D. Di Tolla, F. Ercolessi, E. Tosatti, "Maximum Overheating and Partial Wetting of Nonmelting Solid Surfaces", arXiv:cond-mat/9412097（表面の融解がとけ始めの種になる・とけにくい面は過熱されうる） https://arxiv.org/abs/cond-mat/9412097
+
+【使用素材】
+・分子の動き：Claude作成の3次元分子動力学シミュレーション（melt3s.c）。既存の画像・映像は不使用。
+
+音声：VOICEVOX:青山龍星
+BGM：オリジナル（自作）
+
+#科学 #物理 #物性 #融解 #過熱 #分子 #1分間でわかる科学 #shorts
