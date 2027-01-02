@@ -1,0 +1,20 @@
+氷はなぜ水に浮く？ すき間だらけの結晶を分子の計算で見る #shorts
+
+氷が水に浮くのは、同じ体積なら氷の方が軽い（密度が小さい）からです。水分子は、決まった向きにだけ強く結びつく「水素結合」をつくります。氷では、どの分子もまわりの分子と水素結合でつながり、六角形の網目になります。腕の向きが決まっているので、六角形の真ん中はすき間のまま残ります。温めてとかすと、水素結合の一部が切れ、分子がすき間に入り込むので、同じ数の分子がより狭い所に詰まります。だから液体の水の方がぎっしりで重く、氷は浮きます。実際の0℃の氷の密度は約0.917 g/cm³で、0℃の水（約1.000 g/cm³）の約92%。氷山の約9割は水面の下にあります。
+
+【映像について】
+分子の動きは、2次元の水のモデル（メルセデス・ベンツ模型：3本の腕で水素結合する円板）で計算したものです。実際の氷は3次元の六角形の並びで、水分子の形もこの絵とは違います。分子の数・大きさ・温度・圧力の値は計算の中の値です（実際の℃や気圧ではありません）。このモデルでは氷と液体の密度の差が実際より大きく出ます（計算では約0.81倍、実際は約0.92倍）。同じ温度・同じ圧力で、氷と液体をそれぞれ3回ずつ計算し、平均で比べています。コップと氷の図は模式図です（沈む割合は実際の密度から）。
+
+【出典】
+・K. A. T. Silverstein, A. D. J. Haymet, K. A. Dill, "A Simple Model of Water and the Hydrophobic Effect", Journal of the American Chemical Society 120, 3166–3175 (1998)（3本の水素結合の腕をもつ2次元の水のモデル・密度の異常と、密度の小さい六角形の氷を再現） https://researchconnect.stonybrook.edu/en/publications/a-simple-model-of-water-and-the-hydrophobic-effect/
+・CK-12 / LibreTexts, Introductory Chemistry 15.2 Structure of Ice（水素結合が六角形の網目をつくり、真ん中にすき間があるので氷は水より密度が小さく浮く・0℃の氷0.9168、0℃の水0.9998 g/cm³） https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15:_Water/15.02:_Structure_of_Ice
+・USGS Water Science School, Water Density（氷は液体の水より密度が小さいので浮く・凍ると密度が約9%下がる） https://www.usgs.gov/water-science-school/science/water-density
+・USGS, Ninety percent of an iceberg is below the waterline.（氷山の約9割は水面の下） https://www.usgs.gov/media/images/ninety-percent-iceberg-below-waterline
+
+【使用素材】
+・分子の動き：Claude作成の2次元分子動力学シミュレーション（mb2.c、メルセデス・ベンツ模型）。既存の画像・映像は不使用。
+
+音声：VOICEVOX:青山龍星
+BGM：オリジナル（自作）
+
+#科学 #理科 #氷 #水素結合 #密度 #分子 #1分間でわかる科学 #shorts
